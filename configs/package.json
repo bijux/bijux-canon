@@ -16,7 +16,7 @@
     "postcss": "^8.5.10",
     "shell-quote": "^1.12.0",
     "follow-redirects": "^1.16.1",
-    "glob": "^14.0.4",
+    "glob": "^14.0.9",
     "minimatch": "^11.0.5"
   },
   "devDependencies": {
