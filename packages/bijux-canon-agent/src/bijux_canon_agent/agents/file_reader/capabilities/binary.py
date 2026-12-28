@@ -18,7 +18,9 @@ class PypdfModule(Protocol):
 
 
 class PytesseractModule(Protocol):
-    def image_to_string(self, image: Any, *, lang: str) -> str: ...
+    def image_to_string(self, image: Any, *, lang: str) -> str:
+        del lang
+        raise NotImplementedError
 
 
 class ImageModule(Protocol):

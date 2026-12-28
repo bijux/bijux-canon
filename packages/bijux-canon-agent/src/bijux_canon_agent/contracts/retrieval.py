@@ -45,6 +45,7 @@ class RetrievalRequest(BaseModel):
 
     def model_post_init(self, __context: Any) -> None:
         """Reject ambiguous scopes and non-JSON retrieval constraints."""
+        del __context
         if len(self.scope) != len(set(self.scope)):
             raise ValueError("scope entries must be unique")
         try:

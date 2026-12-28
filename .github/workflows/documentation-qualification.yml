@@ -1,0 +1,100 @@
+{
+  "name": "documentation qualification",
+  "on": {
+    "pull_request": {
+      "branches": [
+        "main"
+      ]
+    },
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "documentation-qualification-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "publication": {
+      "name": "${{ (github.event.pull_request.user.login == 'dependabot[bot]' || (github.event.pull_request.user.login == 'github-actions[bot]' && github.event.pull_request.head.ref == 'automation/dependency-lock-refresh')) && 'unverified dependency / ' || '' }}docs / publication qualification",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "fetch-depth": 0,
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "with": {
+            "python-version": "3.11.17"
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+          "with": {
+            "version": "0.11.17",
+            "enable-cache": false
+          }
+        },
+        {
+          "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "with": {
+            "node-version": "24.21.0"
+          }
+        },
+        {
+          "name": "Check qualification and preservation boundaries",
+          "env": {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": "packages/bijux-canon-dev/src"
+          },
+          "run": "python3 -m unittest discover -s packages/bijux-canon-dev/tests -p 'test_docs_qualification.py' -v\npython3 -m unittest discover -s packages/bijux-canon-dev/tests -p 'test_docs_publication_commands.py' -v\n"
+        },
+        {
+          "name": "Preserve a foreign renderer environment before installation",
+          "shell": "bash",
+          "run": "set -euo pipefail\nmkdir -p artifacts/foreign-renderer\nprintf 'preserve foreign environment\\n' > artifacts/foreign-renderer/owner.txt\nsha256sum artifacts/foreign-renderer/owner.txt > artifacts/foreign-renderer-before.sha256\nif python3 .bijux/shared/bijux-docs/tooling/security/install_publication_renderer.py --recipe history-legacy --python python3 --directory artifacts/foreign-renderer; then\n  echo 'Foreign renderer environment was incorrectly accepted' >&2\n  exit 1\nfi\nsha256sum --check artifacts/foreign-renderer-before.sha256\n"
+        },
+        {
+          "name": "Install the accepted frozen documentation renderer",
+          "run": "make gh-docs-install"
+        },
+        {
+          "name": "Build once and qualify the exact artifact without deployment",
+          "run": "make gh-docs-qualify"
+        },
+        {
+          "name": "Prepare the independently pinned browser test runtime",
+          "shell": "bash",
+          "run": "set -euo pipefail\nstandard=\"artifacts/website-security/standard-authorities/$(cat .github/standards/bijux-docs.sha)\"\nnpm ci --ignore-scripts --prefix \"$standard/tests/bijux-docs\"\nnode \"$standard/tests/bijux-docs/node_modules/@playwright/test/cli.js\" install --with-deps chromium firefox webkit\n"
+        },
+        {
+          "name": "Exercise the same Canon artifact in all three browser engines",
+          "shell": "bash",
+          "run": "set -euo pipefail\nstandard=\"artifacts/website-security/standard-authorities/$(cat .github/standards/bijux-docs.sha)\"\nexport NODE_PATH=\"$PWD/$standard/tests/bijux-docs/node_modules\"\nnode \"$standard/tests/bijux-docs/node_modules/@playwright/test/cli.js\" test --config packages/bijux-canon-dev/tests/browser/playwright.config.cjs\n"
+        },
+        {
+          "name": "Recheck the qualified artifact after reader observation",
+          "run": "make gh-docs-verify"
+        },
+        {
+          "name": "Retain publication and reader evidence",
+          "if": "always()",
+          "uses": "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "with": {
+            "name": "canon-documentation-qualification-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "artifacts/website-security/*.json\nartifacts/website-security/reader.xml\nartifacts/website-security/reader-results\n",
+            "if-no-files-found": "error",
+            "retention-days": 14
+          }
+        }
+      ],
+      "if": "${{ (github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && github.event_name != 'pull_request_review') || (github.event.pull_request.user.login != 'dependabot[bot]' && (github.event.pull_request.user.login != 'github-actions[bot]' || github.event.pull_request.head.ref != 'automation/dependency-lock-refresh')) }}"
+    }
+  }
+}

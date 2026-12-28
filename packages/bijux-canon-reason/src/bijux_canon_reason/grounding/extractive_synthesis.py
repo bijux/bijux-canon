@@ -348,7 +348,8 @@ class SemanticEmbeddingService(Protocol):
 
     def embed(self, texts: Sequence[str]) -> SemanticEmbeddingBatch:
         """Embed non-empty text in caller order."""
-        ...
+        del texts
+        raise NotImplementedError
 
 
 class SynthesisStyle(StrEnum):
