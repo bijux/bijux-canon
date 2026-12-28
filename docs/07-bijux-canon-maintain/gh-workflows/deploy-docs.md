@@ -143,3 +143,10 @@ The qualification report is written under `artifacts/website-security/`; use a
 fresh checkout to preserve prior receipts. macOS-hosted x86 emulation is not
 native Ubuntu evidence. The official uv 0.11.17 binary has failed under that
 emulator, so the native GitHub job owns the end-to-end result.
+
+Canon currently sets `UV_NO_CONFIG=1` only for its frozen renderer installation.
+This reviewed local workaround prevents application-level uv constraints from
+entering the separately hashed documentation recipe. It does not change those
+application constraints or disable wheel hashes or physical profile admission.
+[Std #436](https://github.com/bijux/bijux-std/issues/436) owns the shared installer
+correction; remove the command-level workaround after adopting that accepted fix.

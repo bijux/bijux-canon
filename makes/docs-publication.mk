@@ -6,8 +6,10 @@ DOCS_PUBLICATION_PYTHON ?= $(abspath artifacts/docs/publication/python/bin/pytho
 
 .PHONY: gh-docs-install gh-docs-build gh-docs-verify
 
+# Keep the frozen documentation lock independent of Canon application constraints.
+# Upstream installer isolation is tracked in bijux/bijux-std#436.
 gh-docs-install: ## Install the frozen documentation publication renderer
-	@python3 .bijux/shared/bijux-docs/tooling/security/install_publication_renderer.py --recipe history-legacy --python python3
+	@UV_NO_CONFIG=1 python3 .bijux/shared/bijux-docs/tooling/security/install_publication_renderer.py --recipe history-legacy --python python3
 
 gh-docs-build: ## Build and qualify the exact Canon production documentation artifact
 	@PYTHONDONTWRITEBYTECODE=1 $(CANON_DEV_PYTHON_ENV) "$(DOCS_PUBLICATION_PYTHON)" -m bijux_canon_dev.docs.publication build --site-url "$(DOCS_PUBLICATION_SITE_URL)" --site-dir "$(DOCS_PUBLICATION_SITE_DIR)"

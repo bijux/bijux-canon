@@ -16,6 +16,8 @@ whole workspace.
 
 - Add a native read-only qualification job for the existing frozen publication
   renderer, exact artifact verification and dependency-lock preservation.
+- Isolate only the frozen renderer install from Canon application uv constraints
+  pending [the shared installer correction](https://github.com/bijux/bijux-std/issues/436).
 - Exercise Canon reader behavior in Chromium, Firefox and WebKit without
   deploying; actual hosted qualification remains required before acceptance.
 

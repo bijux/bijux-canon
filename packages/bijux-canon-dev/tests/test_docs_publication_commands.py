@@ -174,6 +174,7 @@ class DocumentationPublicationCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("install_publication_renderer.py", result.stdout)
         self.assertIn("--recipe history-legacy", result.stdout)
+        self.assertIn("UV_NO_CONFIG=1 python3", result.stdout)
         self.assertNotIn("uv sync", result.stdout)
         self.assertNotIn("install-interface-reached", result.stdout)
         self.assertFalse((self.root / "artifacts/install-interface-reached").exists())
