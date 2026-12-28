@@ -14,6 +14,8 @@ whole workspace.
 
 ### [#455](https://github.com/bijux/bijux-canon/pull/455) — clean-checkout documentation qualification
 
+- Preserve runtime CLI type resolution for Index authorization and Reason verification, and explicitly account for unused protocol/callback parameters under the admitted quality checks.
+
 - Adopt accepted GitHub Std `09ec0fc650f5daa56e61f2afe1ef826868c75340`
   for documentation and Python sources, generated workflows, checksums and the
   local Python Make mirror; align OpenAPI tools with that admitted baseline.

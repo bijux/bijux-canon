@@ -49,6 +49,7 @@ class ServicePortDescriptor(TypedBaseModel):
     implementation_name: Annotated[str, Field(min_length=1)]
 
     def model_post_init(self, __context: Any) -> None:
+        del __context
         expected_owner = {
             "retriever": "bijux-canon-index",
             "reasoner": "bijux-canon-reason",
@@ -68,6 +69,7 @@ class RetrievalPortResult(TypedBaseModel):
     records: tuple[Mapping[str, Any], ...]
 
     def model_post_init(self, __context: Any) -> None:
+        del __context
         _require_json([dict(record) for record in self.records], "records")
 
 
@@ -83,6 +85,7 @@ class ReasoningPortRequest(TypedBaseModel):
     budget: PlanningBudget
 
     def model_post_init(self, __context: Any) -> None:
+        del __context
         _require_json(dict(self.constraints), "constraints")
 
     def request_hash(self) -> str:
@@ -109,6 +112,7 @@ class ReasoningPortResult(TypedBaseModel):
     record: Mapping[str, Any]
 
     def model_post_init(self, __context: Any) -> None:
+        del __context
         if self.outcome in {"answered", "partial"} and not (self.text or "").strip():
             raise ValueError("answered and partial outcomes require result text")
         if (

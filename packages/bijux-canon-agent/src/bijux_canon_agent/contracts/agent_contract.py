@@ -49,6 +49,7 @@ class AgentOutputSchema(TypedBaseModel):
     )
 
     def model_post_init(self, __context: Any) -> None:
+        del __context
         if not self.text.strip():
             raise ValueError("Agent output text must contain at least some characters")
         if self.metadata.get("contract_version") != CONTRACT_VERSION:
@@ -58,9 +59,11 @@ class AgentOutputSchema(TypedBaseModel):
 
     # Guard mapping-style access to avoid ambiguity.
     def __getitem__(self, __key: str) -> Any:
+        del __key
         raise TypeError("AgentOutputSchema must be accessed through attributes only")
 
     def get(self, __key: str, __default: Any | None = None) -> Any:
+        del __default, __key
         raise TypeError("AgentOutputSchema must be accessed through attributes only")
 
 
