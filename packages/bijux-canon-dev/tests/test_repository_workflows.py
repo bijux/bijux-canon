@@ -24,6 +24,7 @@ EXPECTED_WORKFLOWS = {
     "bijux-std.yml",
     "ci.yml",
     "deploy-docs.yml",
+    "documentation-qualification.yml",
     "dependency-notice.yml",
     "github-policy.yml",
     "pr-approval-policy.yml",
@@ -329,7 +330,17 @@ def test_v040_release_claim_excludes_an_executable_container_image() -> None:
     assert "Version 0.4.0 ships Python distributions only" in release_docs
     assert "does not ship an executable" in release_docs
     assert "does not provide an executable container or service image" in runtime_docs
-    assert "oras push" in ghcr_workflow
+    publish_scripts = [
+        str(step.get("run", ""))
+        for job in _workflow(WORKFLOWS_DIR / "release-ghcr.yml")["jobs"].values()
+        for step in job.get("steps", [])
+    ]
+    assert any(
+        "archive_release/payload.py" in script
+        and re.search(r'"\$\{ORAS\}"\s+push\b', script)
+        and '"${archive_path}:${ARCHIVE_MEDIA_TYPE}"' in script
+        for script in publish_scripts
+    )
     assert "docker build" not in ghcr_workflow
     assert "docker push" not in ghcr_workflow
 

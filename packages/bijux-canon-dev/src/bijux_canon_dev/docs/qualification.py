@@ -58,7 +58,7 @@ def locks(root: Path) -> dict[str, str]:
     return result
 
 
-def qualify(root: Path) -> dict:
+def qualify(root: Path) -> dict[str, object]:
     """Build once, reverify those same bytes and preserve every tracked lock."""
     before = locks(root)
     publication.build(root)

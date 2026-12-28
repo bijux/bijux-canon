@@ -7,7 +7,7 @@ import sys
 
 
 class CanonArtifact(SimpleHTTPRequestHandler):
-    def do_GET(self):
+    def do_GET(self) -> None:
         if not self.path.startswith("/bijux-canon/"):
             self.send_error(404)
             return
