@@ -113,3 +113,33 @@ publication: a new runtime requires actual hosted Linux fingerprints and reviewe
 source-owned admission before the publication gate can pass. Unowned environments,
 symlinked artifact paths and a stale lock are rejected; command-owned interrupted
 creation can resume without deleting unrelated environments or earlier receipts.
+
+## Qualify publication without deployment
+
+The separate `documentation qualification` workflow runs on a clean Ubuntu 24.04
+checkout. It installs the existing frozen CPython 3.11.17 and uv 0.11.17 recipe,
+then runs `make gh-docs-qualify`. That command builds once, verifies the resulting
+artifact without rebuilding, and rejects changed dependency locks, source files,
+or site bytes. The receipt identifies both independent standards pins and the
+exact source and artifact hashes. It leaves reader verification pending.
+
+The workflow then serves those same bytes only on loopback and exercises Canon's
+actual pages at phone and tablet widths in Chromium, Firefox and WebKit. Search,
+drawer keyboard/focus, Back/Forward, redirects, canonical destinations, diagrams
+and reload have distinct assertions. Browser versions and failure traces are
+retained with the producer receipts. A final `gh-docs-verify` rechecks the artifact.
+These read-only checks have no Pages, publication, package or deployment writer.
+The existing protected publication workflow remains the deployment entrypoint.
+
+Local reproduction requires the same admitted Linux runtime, not merely another
+Python build with the same version label:
+
+```sh
+make gh-docs-install
+make gh-docs-qualify
+```
+
+The qualification report is written under `artifacts/website-security/`; use a
+fresh checkout to preserve prior receipts. macOS-hosted x86 emulation is not
+native Ubuntu evidence. The official uv 0.11.17 binary has failed under that
+emulator, so the native GitHub job owns the end-to-end result.

@@ -14,3 +14,7 @@ gh-docs-build: ## Build and qualify the exact Canon production documentation art
 
 gh-docs-verify: ## Recheck qualified publication bytes without rebuilding
 	@PYTHONDONTWRITEBYTECODE=1 $(CANON_DEV_PYTHON_ENV) "$(DOCS_PUBLICATION_PYTHON)" -m bijux_canon_dev.docs.publication verify --site-url "$(DOCS_PUBLICATION_SITE_URL)" --site-dir "$(DOCS_PUBLICATION_SITE_DIR)"
+
+.PHONY: gh-docs-qualify
+gh-docs-qualify: ## Qualify the clean-checkout artifact and lock preservation without deployment
+	@PYTHONDONTWRITEBYTECODE=1 $(CANON_DEV_PYTHON_ENV) "$(DOCS_PUBLICATION_PYTHON)" -m bijux_canon_dev.docs.qualification
