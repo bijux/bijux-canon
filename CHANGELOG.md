@@ -14,6 +14,9 @@ whole workspace.
 
 ### [#455](https://github.com/bijux/bijux-canon/pull/455) — clean-checkout documentation qualification
 
+- Adopt accepted GitHub Std `09ec0fc650f5daa56e61f2afe1ef826868c75340`
+  for documentation and Python sources, generated workflows, checksums and the
+  local Python Make mirror; align OpenAPI tools with that admitted baseline.
 - Add a native read-only qualification job for the existing frozen publication
   renderer, exact artifact verification and dependency-lock preservation.
 - Isolate only the frozen renderer install from Canon application uv constraints
