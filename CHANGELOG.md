@@ -12,6 +12,13 @@ whole workspace.
 
 ## Unreleased
 
+### [#455](https://github.com/bijux/bijux-canon/pull/455) — clean-checkout documentation qualification
+
+- Add a native read-only qualification job for the existing frozen publication
+  renderer, exact artifact verification and dependency-lock preservation.
+- Exercise Canon reader behavior in Chromium, Firefox and WebKit without
+  deploying; actual hosted qualification remains required before acceptance.
+
 ### Security
 
 - Require patched `basic-ftp` releases and lock OpenAPI tooling to 6.2.6 to
