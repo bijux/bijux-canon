@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 import json
 from pathlib import Path
 from typing import Protocol
@@ -13,12 +14,13 @@ from bijux_canon_ingest.retrieval.ports import Answer, Candidate
 
 
 class YamlModule(Protocol):
+    @abstractmethod
     def safe_dump(
         self,
         data: object,
         *,
-        sort_keys: bool = ...,
-        allow_unicode: bool = ...,
+        sort_keys: bool = False,
+        allow_unicode: bool = True,
     ) -> str:
         del allow_unicode, sort_keys
         raise NotImplementedError

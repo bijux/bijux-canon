@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Sequence
 from enum import StrEnum
 import hashlib
@@ -346,6 +347,7 @@ class SemanticEmbeddingService(Protocol):
         """Return the immutable local model identity."""
         ...
 
+    @abstractmethod
     def embed(self, texts: Sequence[str]) -> SemanticEmbeddingBatch:
         """Embed non-empty text in caller order."""
         del texts
