@@ -19,6 +19,9 @@ whole workspace.
   assets, checksums and the Python Make mirror; align OpenAPI tools to 2.45.0
   and Redocly to 2.99.0.
 
+- Update Canon-owned documentation dependencies to Material 9.8.2 and pymdown
+  13.1.2; retain the separately installed, source-admitted publication renderer
+  without claiming its runtime parity.
 - Remove unused orjson requirements and refresh compatible Python and Node
   security dependencies and development tooling in one consolidated delivery.
 - Qualify pypdf 7.4.2 against all 28 immutable PDF pages and preserve original

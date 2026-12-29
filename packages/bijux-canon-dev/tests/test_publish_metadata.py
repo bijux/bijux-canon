@@ -418,7 +418,10 @@ def test_workspace_manifest_declares_root_uv_contract() -> None:
 
     dev_group = set(dependency_groups["dev"])
     assert "bijux-canon-dev[dev]" in dev_group
-    assert "mkdocs-material==9.8.1" in dev_group
+    assert "mkdocs-material==9.8.2" in dev_group
+    docs_group = set(dependency_groups["docs"])
+    assert "mkdocs-material==9.8.2" in docs_group
+    assert "pymdown-extensions==13.1.2; python_full_version >= '3.11.5'" in docs_group
     assert uv_sources["bijux-canon-dev"] == {"workspace": True}
     assert set(workspace["package_dirs"]) == set(workspace["packages"])
 
