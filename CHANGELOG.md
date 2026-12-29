@@ -23,6 +23,8 @@ whole workspace.
   MkDocs tooling; retain separately installable Sphinx and patch docutils.
 - Restore Index authorization and Reason verification CLI type resolution;
   preserve callback signatures while satisfying strict unused-argument checks.
+- Remove unconfigured development imaging dependencies without removing the
+  optional OCR profile or its disclosed Pillow advisory.
 - Keep remaining compatibility and unpatched dependency advisories explicit;
   managed source adoption and final native validation remain required.
 

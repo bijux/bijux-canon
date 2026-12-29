@@ -8,6 +8,7 @@ from typing import Any, TypedDict, cast
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -350,6 +351,35 @@ def test_advertised_extras_install_owned_capabilities() -> None:
     )
     reason_extras = cast(dict[str, list[str]], reason_project["optional-dependencies"])
     assert "llm" not in reason_extras
+
+
+def test_development_docs_omit_unconfigured_imaging_without_removing_ocr() -> None:
+    for name in ("bijux-canon-agent", "bijux-canon-reason"):
+        project = _project_table(_package_path(name) / "pyproject.toml")
+        extras = cast(dict[str, list[str]], project["optional-dependencies"])
+        material = [
+            Requirement(value)
+            for value in extras["dev"]
+            if canonicalize_name(Requirement(value).name) == "mkdocs-material"
+        ]
+        assert len(material) == 1
+        assert material[0].extras == set()
+
+    for path in (REPO_ROOT / "mkdocs.yml", REPO_ROOT / "mkdocs.shared.yml"):
+        config = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        plugins = config.get("plugins", [])
+        names = {
+            name
+            for plugin in plugins
+            for name in ([plugin] if isinstance(plugin, str) else plugin.keys())
+        }
+        assert "social" not in names
+
+    agent = _project_table(_package_path("bijux-canon-agent") / "pyproject.toml")
+    extras = cast(dict[str, list[str]], agent["optional-dependencies"])
+    for extra in ("document_readers", "extra"):
+        names = {canonicalize_name(Requirement(value).name) for value in extras[extra]}
+        assert {"pillow", "pytesseract", "pymupdf"} <= names
 
 
 def test_workspace_packages_use_shared_repository_release_tags() -> None:
