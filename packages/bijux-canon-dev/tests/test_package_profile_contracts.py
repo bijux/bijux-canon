@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from pathlib import Path
+import os
 import subprocess
+from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -44,6 +45,46 @@ def test_runtime_category_lanes_do_not_apply_unit_coverage_floors() -> None:
 
     assert "test-e2e test-regression: PYTEST_ADDOPTS_EXTRA = --no-cov" in profile
     assert "WORKSPACE_EDITABLE_EXTRAS := $${EXTRAS:-dev,local-cpu}" in profile
+
+
+def test_runtime_make_exports_dotenv_without_resolving_unrelated_versions(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / ".env").write_text(
+        "BIJUX_TEST_RUNTIME_VALUE = configured\n", encoding="utf-8"
+    )
+    probe = tmp_path / "probe.mk"
+    probe.write_text(
+        "probe-runtime-environment:\n\t@printf '%s' \"$$BIJUX_TEST_RUNTIME_VALUE\"\n",
+        encoding="utf-8",
+    )
+    resolver = tmp_path / "resolver"
+    resolver.write_text(
+        '#!/bin/sh\nprintf called >> "$DIAG_RESOLVER_LOG"\nexit 1\n',
+        encoding="utf-8",
+    )
+    resolver.chmod(0o755)
+    log = tmp_path / "resolver.log"
+    result = subprocess.run(
+        [
+            "make",
+            "--no-print-directory",
+            "-f",
+            str(REPO_ROOT / "makes/packages/bijux-canon-runtime.mk"),
+            "-f",
+            str(probe),
+            f"SBOM_METADATA_PYTHON={resolver}",
+            "probe-runtime-environment",
+        ],
+        cwd=tmp_path,
+        env={**os.environ, "DIAG_RESOLVER_LOG": str(log)},
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.stdout == "configured"
+    assert not log.exists()
 
 
 def test_runtime_api_workspace_is_initialized_before_application_imports() -> None:

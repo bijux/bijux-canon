@@ -14,6 +14,8 @@ whole workspace.
 
 ### [#456](https://github.com/bijux/bijux-canon/pull/456) — dependency security baseline
 
+- Limit Runtime's automatic environment exports to `.env` settings, avoiding
+  unrelated version resolution during Make command startup.
 - Adopt accepted GitHub Std `85c95e0f936d10bfec6962a1cc756dfcbcf99388`
   for both source pins, canonical governance, selected shared inventory, docs
   assets, checksums and the Python Make mirror; align OpenAPI tools to 2.45.0
