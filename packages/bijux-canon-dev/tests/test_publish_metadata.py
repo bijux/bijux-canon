@@ -11,6 +11,7 @@ from packaging.utils import canonicalize_name
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from bijux_canon_dev.release.extras_matrix import CAPABILITY_MODULES
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PACKAGE_ROOT = REPO_ROOT / "packages"
@@ -332,6 +333,17 @@ def test_advertised_extras_install_owned_capabilities() -> None:
     assert {"pillow", "pymupdf", "pytesseract"} <= document_readers
     assert "openpyxl" not in document_readers
     assert "lxml" not in document_readers
+
+    documentation = {
+        canonicalize_name(Requirement(dependency).name)
+        for dependency in agent_extras["doc"]
+    }
+    assert documentation == {"mkdocs", "mkdocs-material", "mkdocstrings"}
+    assert CAPABILITY_MODULES[("bijux-canon-agent", "doc")] == (
+        "mkdocs",
+        "material",
+        "mkdocstrings",
+    )
 
     reason_project = _project_table(
         _package_path("bijux-canon-reason") / "pyproject.toml"

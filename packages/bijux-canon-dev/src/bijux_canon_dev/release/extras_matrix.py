@@ -62,7 +62,7 @@ class ExtraTarget:
 CAPABILITY_MODULES: dict[tuple[str, str], tuple[str, ...]] = {
     ("bijux-canon-agent", "api"): ("fastapi",),
     ("bijux-canon-agent", "dev"): ("pytest", "ruff"),
-    ("bijux-canon-agent", "doc"): ("sphinx",),
+    ("bijux-canon-agent", "doc"): ("mkdocs", "material", "mkdocstrings"),
     ("bijux-canon-agent", "document-readers"): (
         "PIL",
         "docx",

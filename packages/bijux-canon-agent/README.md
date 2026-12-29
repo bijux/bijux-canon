@@ -123,6 +123,14 @@ prove that convergence produced a correct artifact.
 
 ## Dependency Surface
 
+Install `bijux-canon-agent[doc]` for MkDocs, Material and Python API-documentation
+tooling, matching this repository's documentation interface. This extra no
+longer installs Sphinx, MyST or the Sphinx Read the Docs theme. Projects using
+Sphinx can install their chosen Sphinx stack separately; compatibility with
+those independent configurations is not established by the Canon docs checks.
+The frozen production publication command remains governed by the repository's
+separately pinned documentation renderer.
+
 Treat the base package as the canonical orchestration surface. CLI, HTTP,
 provider, and template integrations are package-owned extensions that must stay
 subordinate to the trace and workflow contract, not the other way around.

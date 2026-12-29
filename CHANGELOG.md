@@ -19,6 +19,8 @@ whole workspace.
 - Qualify pypdf 7.4.2 against all 28 immutable PDF pages and preserve original
   independent review text, dates and complete previous extraction records while
   rebinding derived whitespace, hashes and offsets.
+- Replace the unused Sphinx-only Agent documentation extra with the supported
+  MkDocs tooling; retain separately installable Sphinx and patch docutils.
 - Keep remaining compatibility and unpatched dependency advisories explicit;
   managed source adoption and final native validation remain required.
 
