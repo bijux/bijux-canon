@@ -14,6 +14,11 @@ whole workspace.
 
 ### [#456](https://github.com/bijux/bijux-canon/pull/456) — dependency security baseline
 
+- Adopt accepted GitHub Std `85c95e0f936d10bfec6962a1cc756dfcbcf99388`
+  for both source pins, canonical governance, selected shared inventory, docs
+  assets, checksums and the Python Make mirror; align OpenAPI tools to 2.45.0
+  and Redocly to 2.99.0.
+
 - Remove unused orjson requirements and refresh compatible Python and Node
   security dependencies and development tooling in one consolidated delivery.
 - Qualify pypdf 7.4.2 against all 28 immutable PDF pages and preserve original
@@ -26,7 +31,7 @@ whole workspace.
 - Remove unconfigured development imaging dependencies without removing the
   optional OCR profile or its disclosed Pillow advisory.
 - Keep remaining compatibility and unpatched dependency advisories explicit;
-  managed source adoption and final native validation remain required.
+  final current-head native validation remains required.
 
 ### Security
 
