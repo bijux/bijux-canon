@@ -67,6 +67,14 @@ python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install 'bijux-canon-runtime[local-cpu]'
 ```
 
+The repository workspace installer selects hash-locked official CPU wheels
+from `configs/runtime/pytorch-cpu.json` when `local-cpu` is selected on Linux
+x86_64 or ARM64, for Python 3.11–3.14. Other extras and platforms keep their
+existing acquisition behavior. The universal workspace lock still contains
+optional GPU dependencies for generic embedding installations; their presence
+does not qualify a CPU installation. The installed CPU capability probe checks
+`torch.version.cuda` and rejects installed NVIDIA distributions.
+
 The `local-cpu` extra provides code and native libraries; model acquisition
 remains an explicit `bijux-canon-index model acquire` operation. On macOS,
 `local-cpu` is supported on Python 3.11 only: newer FAISS wheels conflict with

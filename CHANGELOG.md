@@ -22,6 +22,9 @@ whole workspace.
 - Update Canon-owned documentation dependencies to Material 9.8.2 and pymdown
   13.1.2; retain the separately installed, source-admitted publication renderer
   without claiming its runtime parity.
+- Select official hash-locked PyTorch CPU wheels for explicit Runtime
+  `local-cpu` workspace installs on Linux AMD64/ARM64 and Python 3.11–3.14;
+  retain other acquisition paths and optional GPU dependencies in the universal lock.
 - Remove unused orjson requirements and refresh compatible Python and Node
   security dependencies and development tooling in one consolidated delivery.
 - Qualify pypdf 7.4.2 against all 28 immutable PDF pages and preserve original

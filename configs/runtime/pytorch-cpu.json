@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": "2.16.0+cpu",
+  "source_index": "https://download.pytorch.org/whl/cpu/torch/",
+  "wheels": {
+    "cp311-manylinux_2_28_aarch64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl#sha256=34b61ab6f618fdec5d3c058f9ded0700fa498a990d598add714e62ed0460a92b",
+    "cp311-manylinux_2_28_x86_64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=b6f70dde4aad8e4f92eddc17631408b6498ae9b0305829fa52fa7a17d0758a4c",
+    "cp312-manylinux_2_28_aarch64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl#sha256=674cea895e38e9fe44baeb95554083576266e5a3aaa8edf67d2b1d89439dc03e",
+    "cp312-manylinux_2_28_x86_64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=3fbb45061f100b1ecc181ae0f4cae84f485569b51b59d069dff1127e2afb199e",
+    "cp313-manylinux_2_28_aarch64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl#sha256=27964b900af9d6ef46fef0f88d33539d81eefb1c01baab9b0b5cb7f93f122d96",
+    "cp313-manylinux_2_28_x86_64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl#sha256=fc57e4c0ab24a187090e631e778c9519cdd3ed2ebf8950444e3daa8648ee2595",
+    "cp314-manylinux_2_28_aarch64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl#sha256=ff0b448062684d18dbe56ef1319f9e55d32b3a86ade27a6e9faf71f9aec4c1de",
+    "cp314-manylinux_2_28_x86_64": "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl#sha256=829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e"
+  }
+}

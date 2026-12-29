@@ -10,6 +10,7 @@ from pathlib import Path
 from packaging.requirements import InvalidRequirement, Requirement
 from packaging.utils import NormalizedName, canonicalize_name
 
+from bijux_canon_dev.release.cpu_runtime import CpuRuntimeError, torch_requirement
 from bijux_canon_dev.release.wheel_inventory import (
     PackagePolicy,
     WheelInventoryError,
@@ -114,6 +115,19 @@ def resolve_workspace_install(
             ),
         )
     )
+    if target_name == "bijux-canon-runtime" and "local-cpu" in {
+        canonicalize_name(extra.strip()) for extra in extras
+    }:
+        try:
+            unique_external = tuple(
+                torch_requirement(repo_root, value)
+                if _requirement_name(value, distribution=target.distribution_name)
+                == "torch"
+                else value
+                for value in unique_external
+            )
+        except CpuRuntimeError as error:
+            raise WorkspaceInstallError(str(error)) from error
     return WorkspaceInstallPlan(
         external_requirements=unique_external,
         local_paths=tuple(local[name] for name in sorted(local)),
