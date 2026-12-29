@@ -51,7 +51,6 @@ dependencies = [
     "pydantic-settings>=2.14.2,<3.0",
     "packaging>=23.0",
     "injector>=0.20.1",
-    "orjson>=3.9.0",
     "pyyaml>=6.0.2",
     "cryptography>=50.0.0",
     "psutil>=6.0.0",
@@ -91,7 +90,6 @@ dev = [
     "bijux-canon-reason>=0.4.0,<0.5.0",
     "types-PyYAML>=6.0.12,<7.0",
     "types-defusedxml>=0.7.0,<1.0",
-    "types-orjson>=3.6.0,<4.0",
     "types-colorama>=0.0.14,<1.0",
     "types-psutil>=6.0.0,<8.0",
     "types-requests>=2.32.4,<3.0",
@@ -133,7 +131,6 @@ dev = [
     "mkdocs-redirects>=1.2,<2.0",
     "mkdocs-minify-plugin>=0.7,<1.0",
     "mkdocs-glightbox>=0.3,<1.0",
-    "mkdocs-material[imaging]>=9.5.39,<10.0",
 
     "prance>=25.4.0.0",
     "openapi-spec-validator>=0.7.1,<1.0",
@@ -146,13 +143,13 @@ dev = [
 ]
 
 doc = [
-    "Sphinx>=7.0.0,<10.0.0",
-    "sphinx-rtd-theme>=2.0.0,<4.0.0",
-    "myst-parser>=3.0.0,<6.0.0"
+    "mkdocs>=1.6.1,<2.0",
+    "mkdocs-material>=9.8.1,<10.0",
+    "mkdocstrings[python]>=1.0.8,<2.0",
 ]
 extra = [
     "pandas>=2.0.3,<4.0",
-    "pypdf>=6.21.2,<8.0",
+    "pypdf>=7.4.2,<8.0",
     "pdfminer.six>=20221105,<20260108",
     "pytesseract>=0.3.10,<0.4",
     "python-docx>=1.1.0,<2.0.0",
@@ -166,7 +163,7 @@ profiling = [
 
 document_readers = [
     "pandas>=2.0.3,<4.0",
-    "pypdf>=6.21.2,<8.0",
+    "pypdf>=7.4.2,<8.0",
     "pdfminer.six>=20221105,<20260108",
     "pytesseract>=0.3.10,<0.4",
     "python-docx>=1.1.0,<2.0.0",

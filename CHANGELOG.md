@@ -12,6 +12,36 @@ whole workspace.
 
 ## Unreleased
 
+### [#456](https://github.com/bijux/bijux-canon/pull/456) — dependency security baseline
+
+- Limit Runtime's automatic environment exports to `.env` settings, avoiding
+  unrelated version resolution during Make command startup.
+- Preserve append-only trace guards while identifying unused variadic inputs.
+- Adopt accepted GitHub Std `85c95e0f936d10bfec6962a1cc756dfcbcf99388`
+  for both source pins, canonical governance, selected shared inventory, docs
+  assets, checksums and the Python Make mirror; align OpenAPI tools to 2.45.0
+  and Redocly to 2.99.0.
+
+- Update Canon-owned documentation dependencies to Material 9.8.2 and pymdown
+  13.1.2; retain the separately installed, source-admitted publication renderer
+  without claiming its runtime parity.
+- Select official hash-locked PyTorch CPU wheels for explicit Runtime
+  `local-cpu` workspace installs on Linux AMD64/ARM64 and Python 3.11–3.14;
+  retain other acquisition paths and optional GPU dependencies in the universal lock.
+- Remove unused orjson requirements and refresh compatible Python and Node
+  security dependencies and development tooling in one consolidated delivery.
+- Qualify pypdf 7.4.2 against all 28 immutable PDF pages and preserve original
+  independent review text, dates and complete previous extraction records while
+  rebinding derived whitespace, hashes and offsets.
+- Replace the unused Sphinx-only Agent documentation extra with the supported
+  MkDocs tooling; retain separately installable Sphinx and patch docutils.
+- Restore Index authorization and Reason verification CLI type resolution;
+  preserve callback signatures while satisfying strict unused-argument checks.
+- Remove unconfigured development imaging dependencies without removing the
+  optional OCR profile or its disclosed Pillow advisory.
+- Keep remaining compatibility and unpatched dependency advisories explicit;
+  final current-head native validation remains required.
+
 ### Security
 
 - Require patched `basic-ftp` releases and lock OpenAPI tooling to 6.2.6 to

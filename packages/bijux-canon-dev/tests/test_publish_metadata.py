@@ -8,9 +8,11 @@ from typing import Any, TypedDict, cast
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from bijux_canon_dev.release.extras_matrix import CAPABILITY_MODULES
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PACKAGE_ROOT = REPO_ROOT / "packages"
@@ -333,11 +335,51 @@ def test_advertised_extras_install_owned_capabilities() -> None:
     assert "openpyxl" not in document_readers
     assert "lxml" not in document_readers
 
+    documentation = {
+        canonicalize_name(Requirement(dependency).name)
+        for dependency in agent_extras["doc"]
+    }
+    assert documentation == {"mkdocs", "mkdocs-material", "mkdocstrings"}
+    assert CAPABILITY_MODULES[("bijux-canon-agent", "doc")] == (
+        "mkdocs",
+        "material",
+        "mkdocstrings",
+    )
+
     reason_project = _project_table(
         _package_path("bijux-canon-reason") / "pyproject.toml"
     )
     reason_extras = cast(dict[str, list[str]], reason_project["optional-dependencies"])
     assert "llm" not in reason_extras
+
+
+def test_development_docs_omit_unconfigured_imaging_without_removing_ocr() -> None:
+    for name in ("bijux-canon-agent", "bijux-canon-reason"):
+        project = _project_table(_package_path(name) / "pyproject.toml")
+        extras = cast(dict[str, list[str]], project["optional-dependencies"])
+        material = [
+            Requirement(value)
+            for value in extras["dev"]
+            if canonicalize_name(Requirement(value).name) == "mkdocs-material"
+        ]
+        assert len(material) == 1
+        assert material[0].extras == set()
+
+    for path in (REPO_ROOT / "mkdocs.yml", REPO_ROOT / "mkdocs.shared.yml"):
+        config = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        plugins = config.get("plugins", [])
+        names = {
+            name
+            for plugin in plugins
+            for name in ([plugin] if isinstance(plugin, str) else plugin.keys())
+        }
+        assert "social" not in names
+
+    agent = _project_table(_package_path("bijux-canon-agent") / "pyproject.toml")
+    extras = cast(dict[str, list[str]], agent["optional-dependencies"])
+    for extra in ("document_readers", "extra"):
+        names = {canonicalize_name(Requirement(value).name) for value in extras[extra]}
+        assert {"pillow", "pytesseract", "pymupdf"} <= names
 
 
 def test_workspace_packages_use_shared_repository_release_tags() -> None:
@@ -376,7 +418,10 @@ def test_workspace_manifest_declares_root_uv_contract() -> None:
 
     dev_group = set(dependency_groups["dev"])
     assert "bijux-canon-dev[dev]" in dev_group
-    assert "mkdocs-material==9.8.1" in dev_group
+    assert "mkdocs-material==9.8.2" in dev_group
+    docs_group = set(dependency_groups["docs"])
+    assert "mkdocs-material==9.8.2" in docs_group
+    assert "pymdown-extensions==13.1.2; python_full_version >= '3.11.5'" in docs_group
     assert uv_sources["bijux-canon-dev"] == {"workspace": True}
     assert set(workspace["package_dirs"]) == set(workspace["packages"])
 

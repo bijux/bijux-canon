@@ -74,6 +74,7 @@ class AgentOutput(TypedBaseModel):
     decision: DecisionOutcome = DecisionOutcome.PASS
 
     def model_post_init(self, __context: Any) -> None:
+        del __context
         for score in self.scores.values():
             if not 0.0 <= score <= 1.0:
                 raise ValueError("Scores must be between 0 and 1")

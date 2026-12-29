@@ -37,6 +37,7 @@ class InterruptMonitor:
         return StopReason.USER_INTERRUPTION
 
     def _handle(self, signum: int, frame: object | None) -> None:
+        del signum
         del frame  # Unused
         self._interrupted = True
 

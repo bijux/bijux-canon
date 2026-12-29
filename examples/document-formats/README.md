@@ -35,9 +35,11 @@ python -m bijux_canon_dev.corpus.parser_lock \
 
 `locator-truth.jsonl` is an independently selected, identity-bound review set.
 PDF records preserve the original independently reviewed text and review date in
-their extraction qualification. The PyPDF 7.0.0 contract changes only extraction
-whitespace; its page hashes and character offsets are qualified against the same
-immutable source and the unchanged reviewed character sequence. This qualification
+their extraction qualification. The PyPDF 7.4.2 contract is requalified against
+all 28 pages of the same immutable source: only whitespace changed from 7.0.0.
+Derived page hashes and character offsets bind the actual 7.4.2 extraction; each
+record retains its complete previous extraction, independent review identity,
+review date and unchanged reviewed character sequence. This qualification
 does not replace the independent scientific review.
 It covers every required semantic role with exact text and SHA-256 digests for
 the six admitted formats, plus a typed full-image OCR refusal without invented

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Iterable, Mapping
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
@@ -24,6 +25,7 @@ from bijux_canon_dev.corpus.parser_sources import canonical, load_portfolio, sha
 
 SCHEMA_VERSION = "bijux.canon.parser_locator_truth.v1"
 REVIEW_METHOD = "independent manual inspection of immutable source bytes"
+PDF_EXTRACTOR = "pypdf-7.4.2-page-extract-text"
 VOID_HTML_TAGS = {
     "area",
     "base",
@@ -57,6 +59,62 @@ def truth_identity(record: Mapping[str, Any]) -> str:
         key: value for key, value in record.items() if key != "truth_identity_sha256"
     }
     return sha256(canonical(core))
+
+
+def qualify_pdf_extraction(
+    record: Mapping[str, Any],
+    *,
+    previous_page_text: str,
+    page_text: str,
+    qualified_on: str,
+) -> dict[str, Any]:
+    """Rebind only whitespace-derived locators while preserving prior review."""
+
+    date.fromisoformat(qualified_on)
+    locator = record["locator"]
+    if (
+        record.get("format_id") != "pdf-digital"
+        or record.get("truth_identity_sha256") != truth_identity(record)
+        or sha256(previous_page_text.encode()) != locator["page_text_sha256"]
+        or previous_page_text[locator["text_start"] : locator["text_end"]]
+        != record["exact_text"]
+        or sha256(record["exact_text"].encode()) != record["exact_text_sha256"]
+    ):
+        raise RuntimeError("previous PDF extraction identity does not match")
+    compact_page = "".join(page_text.split())
+    compact_text = "".join(record["exact_text"].split())
+    reviewed = record["extraction_qualification"]["reviewed_exact_text"]
+    if (
+        "".join(previous_page_text.split()) != compact_page
+        or sha256(reviewed.encode())
+        != record["extraction_qualification"]["reviewed_exact_text_sha256"]
+        or "".join(reviewed.split()) != compact_text
+        or not compact_text
+    ):
+        raise RuntimeError("PDF requalification requires whitespace-only changes")
+    positions = [index for index, value in enumerate(page_text) if not value.isspace()]
+    offset = len("".join(previous_page_text[: locator["text_start"]].split()))
+    if compact_page[offset : offset + len(compact_text)] != compact_text:
+        raise RuntimeError(
+            "PDF requalification changed the reviewed character position"
+        )
+    start = positions[offset]
+    end = positions[offset + len(compact_text) - 1] + 1
+    result = deepcopy(dict(record))
+    result["extraction_qualification"]["previous_extraction"] = deepcopy(dict(record))
+    result["extraction_qualification"]["qualified_on"] = qualified_on
+    result["exact_text"] = page_text[start:end]
+    result["exact_text_sha256"] = sha256(result["exact_text"].encode())
+    result["exact_text_normalization"] = PDF_EXTRACTOR
+    result["locator"] = {
+        **locator,
+        "extractor": PDF_EXTRACTOR,
+        "page_text_sha256": sha256(page_text.encode()),
+        "text_start": start,
+        "text_end": end,
+    }
+    result["truth_identity_sha256"] = truth_identity(result)
+    return result
 
 
 def load_truth(path: Path) -> list[dict[str, Any]]:
@@ -278,7 +336,7 @@ def verify_pdf_locator(record: Mapping[str, Any], page_count: int) -> None:
     end = locator.get("text_end")
     exact_text = record["exact_text"]
     if (
-        locator.get("extractor") != "pypdf-7.0.0-page-extract-text"
+        locator.get("extractor") != PDF_EXTRACTOR
         or not isinstance(page, int)
         or not 1 <= page <= page_count
         or not isinstance(start, int)
@@ -326,7 +384,7 @@ def validate_truth(
         locked = locked_sources[source_id]
         normalization = {
             "jats": "collapse-unicode-whitespace-v1",
-            "pdf-digital": "pypdf-7.0.0-page-extract-text",
+            "pdf-digital": PDF_EXTRACTOR,
             "html": "collapse-unicode-whitespace-v1",
             "markdown": "source-lines-with-lf-join-v1",
             "text": "source-lines-with-lf-join-v1",

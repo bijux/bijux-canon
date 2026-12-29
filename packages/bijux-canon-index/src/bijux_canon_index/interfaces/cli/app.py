@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import no_type_check
 
 import typer
 
@@ -56,7 +55,6 @@ def _version_callback(value: bool) -> None:
 
 
 @app.callback()
-@no_type_check
 def _main_callback(
     ctx: typer.Context,
     fmt: str | None = typer.Option(

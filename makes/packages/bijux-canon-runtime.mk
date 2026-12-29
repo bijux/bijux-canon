@@ -61,6 +61,11 @@ test-all-plus-run-time: test
 include $(abspath $(dir $(firstword $(MAKEFILE_LIST))))/../bijux-py/package.mk
 
 -include .env
-export
+# Export settings from the optional environment file without exporting every
+# recursive Make variable, some of which invoke version resolution.
+RUNTIME_DOTENV_NAMES := $(shell if [ -f .env ]; then sed -nE 's/^[[:space:]]*([A-Za-z_][A-Za-z0-9_]*)[[:space:]]*[:?+!]?=.*/\1/p' .env; fi)
+ifneq ($(strip $(RUNTIME_DOTENV_NAMES)),)
+export $(RUNTIME_DOTENV_NAMES)
+endif
 
 PACKAGE_INSTALL_PYTHON_PACKAGES := uv==0.13.6

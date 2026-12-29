@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 import asyncio
 from collections.abc import Callable
 import importlib
@@ -28,7 +29,10 @@ class PandasModule(Protocol):
 class YamlModule(Protocol):
     YAMLError: type[Exception]
 
-    def safe_load(self, stream: Any) -> Any: ...
+    @abstractmethod
+    def safe_load(self, stream: Any) -> Any:
+        del stream
+        raise NotImplementedError
 
 
 class XmlModule(Protocol):

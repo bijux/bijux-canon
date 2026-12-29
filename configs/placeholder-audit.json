@@ -254,6 +254,62 @@
       "path": "docs/badges.md",
       "public_surface": true,
       "reason": "The fenced badge catalog documents renderer interpolation variables; acceptance tests verify that the catalog produces actual package links."
+    },
+    {
+      "acceptance_tests": [
+        "packages/bijux-canon-agent/tests/unit/test_file_reader_capabilities.py"
+      ],
+      "classification": "valid_abstract_method_or_template",
+      "expected_occurrences": 1,
+      "marker_kinds": [
+        "not_implemented"
+      ],
+      "owner": "agent-document-readers",
+      "path": "packages/bijux-canon-agent/src/bijux_canon_agent/agents/file_reader/capabilities/binary.py",
+      "public_surface": false,
+      "reason": "The OCR module is a structural protocol; concrete OCR backends implement this abstract signature."
+    },
+    {
+      "acceptance_tests": [
+        "packages/bijux-canon-agent/tests/unit/test_file_reader_capabilities.py"
+      ],
+      "classification": "valid_abstract_method_or_template",
+      "expected_occurrences": 1,
+      "marker_kinds": [
+        "not_implemented"
+      ],
+      "owner": "agent-document-readers",
+      "path": "packages/bijux-canon-agent/src/bijux_canon_agent/agents/file_reader/capabilities/structured.py",
+      "public_surface": false,
+      "reason": "The YAML loader is a structural protocol; concrete YAML modules implement its abstract signature."
+    },
+    {
+      "acceptance_tests": [
+        "packages/bijux-canon-ingest/tests/unit/interfaces/cli/test_retrieval_output.py"
+      ],
+      "classification": "valid_abstract_method_or_template",
+      "expected_occurrences": 1,
+      "marker_kinds": [
+        "not_implemented"
+      ],
+      "owner": "ingest-cli-output",
+      "path": "packages/bijux-canon-ingest/src/bijux_canon_ingest/interfaces/cli/retrieval_output.py",
+      "public_surface": false,
+      "reason": "The YAML renderer protocol requires a concrete module and preserves explicit sort and Unicode arguments."
+    },
+    {
+      "acceptance_tests": [
+        "packages/bijux-canon-reason/tests/unit/grounding/test_extractive_synthesis.py"
+      ],
+      "classification": "valid_abstract_method_or_template",
+      "expected_occurrences": 1,
+      "marker_kinds": [
+        "not_implemented"
+      ],
+      "owner": "reason-semantic-ranking",
+      "path": "packages/bijux-canon-reason/src/bijux_canon_reason/grounding/extractive_synthesis.py",
+      "public_surface": false,
+      "reason": "The embedding protocol requires an injected concrete service; the abstract method is not a ranking implementation."
     }
   ],
   "schema_version": "bijux.canon.placeholder_audit_policy.v1"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 import asyncio
 from collections.abc import Callable
 import importlib
@@ -18,7 +19,10 @@ class PypdfModule(Protocol):
 
 
 class PytesseractModule(Protocol):
-    def image_to_string(self, image: Any, *, lang: str) -> str: ...
+    @abstractmethod
+    def image_to_string(self, image: Any, *, lang: str) -> str:
+        del lang
+        raise NotImplementedError
 
 
 class ImageModule(Protocol):

@@ -7,8 +7,8 @@ import hashlib
 import json
 from pathlib import Path
 
-import pytest
 from pypdf import PdfWriter
+import pytest
 
 from bijux_canon_ingest import (
     DiscoveredSource,
@@ -67,7 +67,7 @@ def test_pdf_parser_preserves_ordered_pages_geometry_and_metadata(
     )
     assert qualification_document.metadata.author is not None
     assert qualification_document.metadata.author.startswith("Oliver Smith")
-    assert qualification_document.extractor == "pypdf-7.0.0-page-extract-text"
+    assert qualification_document.extractor == "pypdf-7.4.2-page-extract-text"
 
 
 def test_pdf_parser_resolves_independently_reviewed_page_spans(

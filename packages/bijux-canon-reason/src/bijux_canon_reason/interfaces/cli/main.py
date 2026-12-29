@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import NoReturn, no_type_check
+from typing import NoReturn
 
 import typer
 
@@ -83,7 +83,6 @@ def _emit_json(payload: dict[str, object]) -> None:
 
 
 @app.command()
-@no_type_check
 def run(
     spec: Path = SPEC_PATH_OPTION,
     preset: str = PRESET_OPTION,
@@ -119,7 +118,6 @@ def run(
 
 
 @app.command()
-@no_type_check
 def research(
     input_path: Path = RESEARCH_INPUT_OPTION,
     artifacts_dir: Path = ARTIFACTS_DIR_OPTION,
@@ -142,7 +140,6 @@ def research(
 
 
 @app.command()
-@no_type_check
 def inspect(
     research_id: str = typer.Option(..., "--research-id"),
     artifacts_dir: Path = ARTIFACTS_DIR_OPTION,
@@ -159,7 +156,6 @@ def inspect(
 
 
 @app.command()
-@no_type_check
 def verify(
     trace: Path | None = TRACE_PATH_OPTION,
     plan: Path | None = PLAN_PATH_OPTION,
@@ -203,7 +199,6 @@ def verify(
 
 
 @app.command()
-@no_type_check
 def replay(
     trace: Path | None = TRACE_PATH_OPTION,
     research_id: str | None = RESEARCH_ID_OPTION,
@@ -242,7 +237,6 @@ def replay(
 
 
 @app.command()
-@no_type_check
 def compare(
     research_id: str = typer.Option(..., "--research-id"),
     artifacts_dir: Path = ARTIFACTS_DIR_OPTION,
@@ -259,7 +253,6 @@ def compare(
 
 
 @app.command(name="eval")
-@no_type_check
 def eval_suite(
     suite: str = EVAL_SUITE_OPTION,
     artifacts_dir: Path = ARTIFACTS_DIR_OPTION,

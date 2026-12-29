@@ -74,6 +74,7 @@ class FaissIndexLock:
 
     def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
         """Exit the managed context."""
+        del tb
         if self._fd is None:
             return
         try:

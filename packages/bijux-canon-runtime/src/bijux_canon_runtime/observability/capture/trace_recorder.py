@@ -15,11 +15,11 @@ from bijux_canon_runtime.model.identifiers.execution_event import ExecutionEvent
 class AppendOnlyList(list[ExecutionEvent]):
     """Behavioral contract for AppendOnlyList."""
 
-    def __setitem__(self, *args: object, **kwargs: object) -> None:
+    def __setitem__(self, *args: object, **_kwargs: object) -> None:
         """Internal helper; not part of the public API."""
         raise TypeError("execution events are append-only")
 
-    def __delitem__(self, *args: object, **kwargs: object) -> None:
+    def __delitem__(self, *args: object, **_kwargs: object) -> None:
         """Internal helper; not part of the public API."""
         raise TypeError("execution events are append-only")
 
@@ -47,7 +47,7 @@ class AppendOnlyList(list[ExecutionEvent]):
         """Execute reverse and enforce its contract."""
         raise TypeError("execution events are append-only")
 
-    def sort(self, *args: object, **kwargs: object) -> None:
+    def sort(self, *args: object, **_kwargs: object) -> None:
         """Execute sort and enforce its contract."""
         raise TypeError("execution events are append-only")
 
