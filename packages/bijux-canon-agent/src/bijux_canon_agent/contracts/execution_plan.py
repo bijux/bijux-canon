@@ -45,6 +45,7 @@ class PlanningBudget(TypedBaseModel):
 
     def model_post_init(self, __context: Any) -> None:
         """Reject plans whose subordinate ceilings cannot satisfy retrieval."""
+        del __context
         if self.candidates < self.evidence_items:
             raise ValueError(
                 "candidates must be greater than or equal to evidence_items"
@@ -72,6 +73,7 @@ class ResearchPlanningInput(TypedBaseModel):
 
     def model_post_init(self, __context: Any) -> None:
         """Keep requested retrieval work inside the declared budget."""
+        del __context
         if self.top_k > self.budget.candidates:
             raise ValueError("top_k must not exceed the candidate budget")
         if len(self.scope) != len(set(self.scope)):

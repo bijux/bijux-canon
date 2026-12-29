@@ -19,7 +19,9 @@ class YamlModule(Protocol):
         *,
         sort_keys: bool = ...,
         allow_unicode: bool = ...,
-    ) -> str: ...
+    ) -> str:
+        del allow_unicode, sort_keys
+        raise NotImplementedError
 
 
 def render_retrieve_output(candidates: list[Candidate]) -> str:

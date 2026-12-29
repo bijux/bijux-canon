@@ -21,6 +21,8 @@ whole workspace.
   rebinding derived whitespace, hashes and offsets.
 - Replace the unused Sphinx-only Agent documentation extra with the supported
   MkDocs tooling; retain separately installable Sphinx and patch docutils.
+- Restore Index authorization and Reason verification CLI type resolution;
+  preserve callback signatures while satisfying strict unused-argument checks.
 - Keep remaining compatibility and unpatched dependency advisories explicit;
   managed source adoption and final native validation remain required.
 

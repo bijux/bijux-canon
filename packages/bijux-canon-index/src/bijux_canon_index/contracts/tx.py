@@ -40,6 +40,7 @@ class Tx(ABC):
         tb: TracebackType | None,
     ) -> bool | None:
         """Exit the managed context."""
+        del tb
         if exc:
             self.abort()
             return False
