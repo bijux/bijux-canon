@@ -12,6 +12,16 @@ whole workspace.
 
 ## Unreleased
 
+### [#456](https://github.com/bijux/bijux-canon/pull/456) — dependency security baseline
+
+- Remove unused orjson requirements and refresh compatible Python and Node
+  security dependencies and development tooling in one consolidated delivery.
+- Qualify pypdf 7.4.2 against all 28 immutable PDF pages and preserve original
+  independent review text, dates and complete previous extraction records while
+  rebinding derived whitespace, hashes and offsets.
+- Keep remaining compatibility and unpatched dependency advisories explicit;
+  managed source adoption and final native validation remain required.
+
 ### Security
 
 - Require patched `basic-ftp` releases and lock OpenAPI tooling to 6.2.6 to

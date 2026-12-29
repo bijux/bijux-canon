@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import hashlib
 from pathlib import Path
 
 import pytest
 
 from bijux_canon_dev.corpus.parser_locator_truth import (
+    PDF_EXTRACTOR,
     load_truth,
+    qualify_pdf_extraction,
     truth_identity,
     validate_truth,
 )
@@ -45,7 +48,7 @@ def test_real_truth_covers_every_required_source_and_role() -> None:
         "record_count": 34,
         "source_count": 7,
         "truth_set_sha256": (
-            "83b2984cbf050b6371720858039dd06da15ad526eb301fea28140b0b8867c183"
+            "b8b8a20a382311044124761cb9cf752350ab2f7acb1b05f943e1f5dfea2aaa40"
         ),
     }
     assert len({record["truth_id"] for record in records}) == 34
@@ -102,7 +105,7 @@ def test_pdf_truth_is_page_and_extractor_bound() -> None:
     for record in pdf_records:
         locator = record["locator"]
         assert isinstance(locator, dict)
-        assert locator["extractor"] == "pypdf-7.0.0-page-extract-text"
+        assert locator["extractor"] == PDF_EXTRACTOR
 
 
 def test_ocr_truth_is_typed_refusal_without_invented_text() -> None:
@@ -137,3 +140,94 @@ def test_pdf_qualification_cannot_be_omitted() -> None:
     _reidentify(record)
     with pytest.raises(RuntimeError, match="PDF extraction qualification is missing"):
         _validate(records)
+
+
+def _pdf_extraction_record() -> dict[str, object]:
+    page = "Heading\nReviewed text\nEnding"
+    record: dict[str, object] = {
+        "format_id": "pdf-digital",
+        "exact_text": "Reviewed text",
+        "exact_text_sha256": hashlib.sha256(b"Reviewed text").hexdigest(),
+        "reviewed_on": "2026-08-21",
+        "extraction_qualification": {
+            "reviewed_exact_text": "Reviewed text",
+            "reviewed_exact_text_sha256": hashlib.sha256(b"Reviewed text").hexdigest(),
+            "qualified_on": "2026-11-15",
+        },
+        "locator": {
+            "extractor": "pypdf-7.0.0-page-extract-text",
+            "page_number": 1,
+            "page_text_sha256": hashlib.sha256(page.encode()).hexdigest(),
+            "text_start": 8,
+            "text_end": 21,
+        },
+    }
+    _reidentify(record)
+    return record
+
+
+def test_pdf_requalification_preserves_original_review_and_extraction() -> None:
+    record = _pdf_extraction_record()
+    original = deepcopy(record)
+    result = qualify_pdf_extraction(
+        record,
+        previous_page_text="Heading\nReviewed text\nEnding",
+        page_text="Heading\nReviewed  text\nEnding",
+        qualified_on="2026-12-28",
+    )
+    assert record == original
+    assert result["reviewed_on"] == original["reviewed_on"]
+    qualification = result["extraction_qualification"]
+    assert qualification["reviewed_exact_text"] == "Reviewed text"
+    assert qualification["previous_extraction"] == original
+    assert result["exact_text"] == "Reviewed  text"
+    assert result["locator"]["text_start"] == 8
+    assert result["locator"]["text_end"] == 22
+    assert result["truth_identity_sha256"] == truth_identity(result)
+
+
+@pytest.mark.parametrize(
+    "page_text",
+    ["Heading\nAltered text\nEnding", "Changed\nReviewed text\nEnding"],
+)
+def test_pdf_requalification_refuses_non_whitespace_page_changes(
+    page_text: str,
+) -> None:
+    with pytest.raises(RuntimeError, match="whitespace-only"):
+        qualify_pdf_extraction(
+            _pdf_extraction_record(),
+            previous_page_text="Heading\nReviewed text\nEnding",
+            page_text=page_text,
+            qualified_on="2026-12-28",
+        )
+
+
+def test_pdf_requalification_refuses_unverified_previous_page() -> None:
+    with pytest.raises(RuntimeError, match="previous PDF extraction identity"):
+        qualify_pdf_extraction(
+            _pdf_extraction_record(),
+            previous_page_text="Forged\nReviewed text\nEnding",
+            page_text="Heading\nReviewed  text\nEnding",
+            qualified_on="2026-12-28",
+        )
+
+
+def test_pdf_requalification_preserves_repeated_text_character_position() -> None:
+    record = _pdf_extraction_record()
+    previous = "Reviewed text\nReviewed text"
+    record["locator"] = {
+        "extractor": "pypdf-7.0.0-page-extract-text",
+        "page_number": 1,
+        "page_text_sha256": hashlib.sha256(previous.encode()).hexdigest(),
+        "text_start": 14,
+        "text_end": 27,
+    }
+    _reidentify(record)
+    result = qualify_pdf_extraction(
+        record,
+        previous_page_text=previous,
+        page_text="Reviewed  text\nReviewed  text",
+        qualified_on="2026-12-29",
+    )
+    assert result["locator"]["text_start"] == 15
+    assert result["locator"]["text_end"] == 29
