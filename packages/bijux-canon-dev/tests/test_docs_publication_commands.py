@@ -100,6 +100,7 @@ class DocumentationPublicationCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("/v1/shared/bijux-docs/tooling/security/install_publication_renderer.py", result.stdout)
         self.assertIn("--recipe history-legacy", result.stdout)
+        self.assertIn("UV_NO_CONFIG=1", result.stdout)
         self.assertNotIn("uv sync", result.stdout)
 
 
