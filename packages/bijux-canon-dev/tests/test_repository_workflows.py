@@ -24,6 +24,7 @@ EXPECTED_WORKFLOWS = {
     "bijux-std.yml",
     "ci.yml",
     "deploy-docs.yml",
+    "documentation-qualification.yml",
     "dependency-notice.yml",
     "github-policy.yml",
     "pr-approval-policy.yml",
@@ -365,7 +366,6 @@ def test_reusable_workflows_use_uv_cache_contract() -> None:
         *ci_jobs.values(),
         verify_workflow["jobs"]["repository"],
         build_workflow["jobs"]["build"],
-        docs_workflow["jobs"]["build"],
     ]
 
     for job in reusable_jobs:
@@ -375,6 +375,12 @@ def test_reusable_workflows_use_uv_cache_contract() -> None:
         assert any(_uses_setup_uv_with_lock_cache(step) for step in steps), (
             "reusable workflow job is missing setup-uv"
         )
+
+    ui_pin = (REPO_ROOT / ".github/standards/bijux-ui.sha").read_text().strip()
+    assert docs_workflow["jobs"]["publish"]["uses"] == (
+        "bijux/bijux-ui/.github/workflows/deploy-documentation.yml@" + ui_pin
+    )
+    assert docs_workflow["jobs"]["publish"]["needs"] == "publication_admission"
 
     inputs = _workflow_call_inputs(ci_wrapper)
     assert "cache_dependency_path" not in inputs

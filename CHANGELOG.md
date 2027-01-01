@@ -12,6 +12,12 @@ whole workspace.
 
 ## Unreleased
 
+### [#457](https://github.com/bijux/bijux-canon/pull/457) — UI source documentation publication
+
+- Publish Canon documentation with the accepted UI v1 renderer and generated Pages caller.
+- Qualify the production output without a write and preserve the Canon site URL.
+- Use UI’s accepted frozen installer, which isolates application-specific uv constraints.
+
 ### [#456](https://github.com/bijux/bijux-canon/pull/456) — dependency security baseline
 
 - Limit Runtime's automatic environment exports to `.env` settings, avoiding
