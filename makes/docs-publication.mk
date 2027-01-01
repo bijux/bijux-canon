@@ -9,7 +9,7 @@ DOCS_PUBLICATION_BUILDER := $(DOCS_PUBLICATION_SHARED)/tooling/security/publicat
 
 gh-docs-install: bijux-ui-source ## Install the frozen documentation publication renderer
 	@test -n "$${BIJUX_UI_ROOT:-}" || { echo "Accepted UI checkout required" >&2; exit 1; }
-	@UV_NO_CONFIG=1 python3 "$(DOCS_PUBLICATION_SHARED)/tooling/security/install_publication_renderer.py" --recipe history-legacy --python python3
+	@python3 "$(DOCS_PUBLICATION_SHARED)/tooling/security/install_publication_renderer.py" --recipe history-legacy --python python3
 
 gh-docs-build: bijux-ui-source ## Build and qualify the exact production documentation artifact
 	@bash -euo pipefail -c '\

@@ -16,7 +16,7 @@ whole workspace.
 
 - Publish Canon documentation with the accepted UI v1 renderer and generated Pages caller.
 - Qualify the production output without a write and preserve the Canon site URL.
-- Scope the frozen renderer installation away from application-specific uv constraints; Std #436 tracks the shared follow-through.
+- Use UI’s accepted frozen installer, which isolates application-specific uv constraints.
 
 ### [#456](https://github.com/bijux/bijux-canon/pull/456) — dependency security baseline
 

@@ -132,7 +132,6 @@ class DocumentationPublicationCommandTests(unittest.TestCase):
             result.stdout,
         )
         self.assertIn("--recipe history-legacy", result.stdout)
-        self.assertIn("UV_NO_CONFIG=1", result.stdout)
         self.assertNotIn("uv sync", result.stdout)
 
 
