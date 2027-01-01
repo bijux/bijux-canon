@@ -78,6 +78,10 @@ ROOT_TARGET_PACKAGES_test-all := $(CHECK_PACKAGES)
 ROOT_TARGET_PACKAGES_test-all-plus-run-time := $(CHECK_PACKAGES)
 ROOT_TARGET_PACKAGES_coverage-core := $(PRIMARY_PACKAGES)
 include $(ROOT_MAKEFILE_DIR)/bijux-docs.mk
+
+$(BIJUX_UI_ROOT)/v1/makes/python/root/docs.mk:
+	@bash "$(BIJUX_UI_MATERIALIZER)"
+
 include $(ROOT_MAKEFILE_DIR)/bijux-py/root/docs.mk
 include $(ROOT_MAKEFILE_DIR)/bijux-std.mk
 include $(ROOT_MAKEFILE_DIR)/bijux-py/repository/config-layout.mk
